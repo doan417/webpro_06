@@ -119,14 +119,18 @@ app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  station2.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  if( Number.isInteger(number) && number >= 0 && number < station2.length ) {
+    station2.splice( number, 1 );
+  }
   res.redirect('/keiyo2' );
 });
 
 // Create
 app.post("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
-  const id = station2.length + 1;
+  // 削除でIDが欠番になっても重複しないよう，最大ID+1を採番する
+  const id = station2.reduce( (max, st) => Math.max(max, st.id), 0 ) + 1;
   const code = req.body.code;
   const name = req.body.name;
   const change = req.body.change;
@@ -134,7 +138,7 @@ app.post("/keiyo2", (req, res) => {
   const distance = req.body.distance;
   station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
   console.log( station2 );
-  res.render('keiyo2', {data: station2} );
+  res.redirect('/keiyo2' );
 });
 
 // Edit
