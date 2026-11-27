@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -100,11 +101,95 @@ app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', {data: station2} );
 });
 
+// Create
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+// Read
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  res.render('keiyo2_detail', {id: number, data: detail} );
+});
+
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2' );
+});
+
+// Create
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.render('keiyo2', {data: station2} );
+});
+
+// Edit
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2[req.params.number].code = req.body.code;
+  station2[req.params.number].name = req.body.name;
+  station2[req.params.number].change = req.body.change;
+  station2[req.params.number].passengers = req.body.passengers;
+  station2[req.params.number].distance = req.body.distance;
+  console.log( station2 );
+  res.redirect('/keiyo2' );
+});
+
+// app5.js:volleyball 配列を次の内容に差し替え
+let volleyball = [
+  { id:1, number:1, name:"西田有志", team:"大阪ブルテオン", height:186, position:"OP" },
+  { id:2, number:2, name:"小野寺太志", team:"サントリーサンバーズ大阪", height:202, position:"MB" },
+  { id:3, number:3, name:"深津英臣", team:"ウルフドッグス名古屋", height:181, position:"S" },
+  { id:4, number:4, name:"宮浦健人", team:"ウルフドッグス名古屋", height:190, position:"OP" },
+  { id:5, number:5, name:"大塚達宣", team:"パワーバレー・ミラノ（イタリア）", height:195, position:"OH" },
+  { id:6, number:6, name:"山内晶大", team:"大阪ブルテオン", height:204, position:"MB" },
+  { id:7, number:10, name:"髙橋健太郎", team:"ジェイテクトSTINGS愛知", height:201, position:"MB" },
+  { id:8, number:11, name:"富田将馬", team:"大阪ブルテオン", height:190, position:"OH" },
+  { id:9, number:12, name:"髙橋 藍", team:"ボクダンカ・LUV・ルブリン（ポーランド）", height:188, position:"OH" },
+  { id:10, number:13, name:"小川智大", team:"ボクダンカ・LUV・ルブリン（ポーランド）", height:176, position:"L" },
+  { id:11, number:14, name:"石川祐希", team:"ジラート・バンク・アンカラ（トルコ）", height:192, position:"OH" },
+  { id:12, number:15, name:"甲斐優斗", team:"大阪ブルテオン", height:200, position:"OH" },
+  { id:13, number:17, name:"西本圭吾", team:"広島サンダーズ", height:188, position:"MB" },
+  { id:14, number:20, name:"山本智大", team:"大阪ブルテオン", height:171, position:"L" },
+  { id:15, number:21, name:"永露元稀", team:"広島サンダーズ", height:192, position:"S" },
+  { id:16, number:23, name:"エバデダン ラリー", team:"大阪ブルテオン", height:195, position:"MB" },
+];
+
+// app5.js:volleyball 配列の下(app.listen の前)に追加
+app.get("/volleyboll", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  res.render('volleyboll', {data: volleyball} );
+});
+
+app.get("/volleyboll/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = volleyball[ number ];
+  res.render('volleyboll_detail', {data: detail} );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
+
