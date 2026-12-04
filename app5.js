@@ -162,7 +162,6 @@ app.post("/keiyo2/update/:number", (req, res) => {
   res.redirect('/keiyo2' );
 });
 
-// app5.js:volleyball 配列を次の内容に差し替え
 let volleyball = [
   { id:1, number:1, name:"西田有志", team:"大阪ブルテオン", height:186, position:"OP" },
   { id:2, number:2, name:"小野寺太志", team:"サントリーサンバーズ大阪", height:202, position:"MB" },
@@ -188,17 +187,8 @@ app.get("/volleyboll", (req, res) => {
   res.render('volleyboll', { data: volleyball });
 });
 
-// 新規登録フォーム(必ず /volleyball/:number より上に書く)
-app.get("/volleyball/create", (req, res) => {
+app.get("/volleyboll/create", (req, res) => {
   res.render('volleyboll_new');
-});
-
-// 詳細表示(一番下に書く)
-app.get("/volleyball/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = volleyball[number];
-  if (!detail) return res.redirect('/volleyboll');   // ← 存在しなければ一覧へ戻す
-  res.render('volleyboll_detail', { id: number, data: detail });
 });
 
 // 新規登録処理
@@ -250,9 +240,7 @@ app.get("/volleyboll/:number", (req, res) => {
   res.render('volleyboll_detail', { id: number, data: detail });
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
 
-// app5.js:dodgers 配列を次の内容に差し替え(ルートはそのまま)
 let dodgers = [
   { id:1, number:3, name:"エドウィン・ディアス", position:"投手", hand:"右投右打", height:"191cm", weight:"75kg", country:"プエルトリコ", birthday:"1994/3/22" },
   { id:2, number:7, name:"ブレイク・スネル", position:"投手", hand:"左投左打", height:"193cm", weight:"102kg", country:"アメリカ合衆国", birthday:"1992/12/4" },
@@ -349,3 +337,74 @@ app.get("/dodgers/:number", (req, res) => {
   if (!detail) return res.redirect('/dodgers');
   res.render('dodgers_detail', { id: number, data: detail });
 });
+
+// ===== 私の好きなアイドル:CRUD =====
+let idol = [
+  { id:1, name:"ウォンヒ", yomi:"ウォンヒ", group:"ILLIT", birthday:"2007/6/26", birthplace:"韓国・釜山広域市" },
+  { id:2, name:"イロハ", yomi:"イロハ", group:"ILLIT", birthday:"2008/2/4", birthplace:"東京都" },
+  { id:3, name:"川本笑瑠", yomi:"かわもと えみる", group:"CUTIE STREET", birthday:"2002/4/22", birthplace:"神奈川県" },
+  { id:4, name:"月足天音", yomi:"つきあし あまね", group:"FRUITS ZIPPER", birthday:"1999/10/26", birthplace:"福岡県柳川市" },
+  { id:5, name:"大場花菜", yomi:"おおば はな", group:"=LOVE", birthday:"2000/2/4", birthplace:"埼玉県" },
+  { id:6, name:"桐原美月", yomi:"きりはら みづき", group:"CANDY TUNE", birthday:"2003/2/21", birthplace:"茨城県" },
+];
+
+// 一覧
+app.get("/idol", (req, res) => {
+  res.render('idol', { data: idol });
+});
+
+// 新規登録フォーム(/idol/:number より前に書くこと)
+app.get("/idol/create", (req, res) => {
+  res.render('idol_new');
+});
+
+// 新規登録処理
+app.post("/idol", (req, res) => {
+  const id = Math.max(0, ...idol.map(m => m.id)) + 1;
+  idol.push({
+    id: id,
+    name: req.body.name,
+    yomi: req.body.yomi,
+    group: req.body.group,
+    birthday: req.body.birthday,
+    birthplace: req.body.birthplace,
+  });
+  res.redirect('/idol');
+});
+
+// 編集フォーム
+app.get("/idol/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = idol[number];
+  if (!detail) return res.redirect('/idol');
+  res.render('idol_edit', { id: number, data: detail });
+});
+
+// 更新処理
+app.post("/idol/update/:number", (req, res) => {
+  const m = idol[req.params.number];
+  if (m) {
+    m.name = req.body.name;
+    m.yomi = req.body.yomi;
+    m.group = req.body.group;
+    m.birthday = req.body.birthday;
+    m.birthplace = req.body.birthplace;
+  }
+  res.redirect('/idol');
+});
+
+// 削除処理
+app.get("/idol/delete/:number", (req, res) => {
+  idol.splice(req.params.number, 1);
+  res.redirect('/idol');
+});
+
+// 詳細表示
+app.get("/idol/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = idol[number];
+  if (!detail) return res.redirect('/idol');
+  res.render('idol_detail', { id: number, data: detail });
+});
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));

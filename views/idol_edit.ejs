@@ -1,0 +1,20 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/idol/update/<%= id %>" method="post">
+    <p>ID：<%= data.id %></p>
+    <p>名前：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>読み：<input type="text" name="yomi" value="<%= data.yomi %>"></p>
+    <p>グループ：<input type="text" name="group" value="<%= data.group %>" required></p>
+    <p>生年月日：<input type="text" name="birthday" value="<%= data.birthday %>"></p>
+    <p>出身地：<input type="text" name="birthplace" value="<%= data.birthplace %>"></p>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/idol">一覧に戻る</a>
+</body>
+</html>
