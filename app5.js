@@ -187,8 +187,26 @@ app.get("/volleyboll", (req, res) => {
   res.render('volleyboll', { data: volleyball });
 });
 
+// 新規登録フォーム（/volleyboll/:number より前に書くこと）
 app.get("/volleyboll/create", (req, res) => {
-  res.render('volleyboll_new');
+  res.redirect('/public/volleyboll_new.html');
+});
+
+// 詳細表示
+app.get("/volleyboll/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = volleyball[number];
+  if (!detail) return res.redirect('/volleyboll');
+  res.render('volleyboll_detail', { id: number, data: detail });
+});
+
+// 削除処理
+app.get("/volleyboll/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (Number.isInteger(number) && number >= 0 && number < volleyball.length) {
+    volleyball.splice(number, 1);
+  }
+  res.redirect('/volleyboll');
 });
 
 // 新規登録処理
@@ -226,116 +244,89 @@ app.post("/volleyboll/update/:number", (req, res) => {
   res.redirect('/volleyboll');
 });
 
-// 削除処理
-app.get("/volleyboll/delete/:number", (req, res) => {
-  volleyball.splice(req.params.number, 1);
-  res.redirect('/volleyboll');
+
+let major = [
+  { id:1, number:"17", name:"大谷翔平", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手/DH", note:"" },
+  { id:2, number:"18", name:"山本由伸", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手", note:"" },
+  { id:3, number:"11", name:"佐々木朗希", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手", note:"" },
+  { id:4, number:"27", name:"鈴木誠也", team:"シカゴ・カブス", league:"ナ・リーグ", position:"外野手", note:"2026年オフにFA．パドレスと5年契約で合意（報道）" },
+  { id:5, number:"18", name:"今永昇太", team:"シカゴ・カブス", league:"ナ・リーグ", position:"投手", note:"2026年オフにFA．レンジャーズと3年契約で合意（報道）" },
+  { id:6, number:"1", name:"松井裕樹", team:"サンディエゴ・パドレス", league:"ナ・リーグ", position:"投手", note:"2026年オフも残留" },
+  { id:7, number:"11", name:"ダルビッシュ有", team:"サンディエゴ・パドレス", league:"ナ・リーグ", position:"投手", note:"右肘手術のため2026年は全休．去就未定" },
+  { id:8, number:"34", name:"千賀滉大", team:"ニューヨーク・メッツ", league:"ナ・リーグ", position:"投手", note:"" },
+  { id:9, number:"21", name:"ラーズ・ヌートバー", team:"アリゾナ・ダイヤモンドバックス", league:"ナ・リーグ", position:"外野手", note:"日系アメリカ人（侍ジャパン経験者）" },
+  { id:10, number:"7", name:"吉田正尚", team:"ボストン・レッドソックス", league:"ア・リーグ", position:"外野手", note:"" },
+  { id:11, number:"16", name:"菊池雄星", team:"ロサンゼルス・エンゼルス", league:"ア・リーグ", position:"投手", note:"" },
+  { id:12, number:"5", name:"村上宗隆", team:"シカゴ・ホワイトソックス", league:"ア・リーグ", position:"内野手", note:"2026年からメジャー" },
+  { id:13, number:"51", name:"西田陸浮", team:"シカゴ・ホワイトソックス", league:"ア・リーグ", position:"外野手", note:"" },
+  { id:14, number:"7", name:"岡本和真", team:"トロント・ブルージェイズ", league:"ア・リーグ", position:"内野手", note:"2026年からメジャー" },
+  { id:15, number:"45", name:"今井達也", team:"ヒューストン・アストロズ", league:"ア・リーグ", position:"投手", note:"2026年からメジャー" },
+  { id:16, number:"11", name:"菅野智之", team:"コロラド・ロッキーズ", league:"ナ・リーグ", position:"投手", note:"2026年オフにFA．所属未定" },
+];
+
+// ===== 日本人メジャーリーガー:CRUD =====
+// 一覧
+app.get("/major", (req, res) => {
+  res.render('major', { data: major });
+});
+
+// 新規登録フォーム（/major/:number より前に書くこと）
+app.get("/major/create", (req, res) => {
+  res.redirect('/public/major_new.html');
 });
 
 // 詳細表示
-app.get("/volleyboll/:number", (req, res) => {
+app.get("/major/:number", (req, res) => {
   const number = req.params.number;
-  const detail = volleyball[number];
-  if (!detail) return res.redirect('/volleyboll');
-  res.render('volleyboll_detail', { id: number, data: detail });
+  const detail = major[number];
+  if (!detail) return res.redirect('/major');
+  res.render('major_detail', { id: number, data: detail });
 });
 
-
-let dodgers = [
-  { id:1, number:3, name:"エドウィン・ディアス", position:"投手", hand:"右投右打", height:"191cm", weight:"75kg", country:"プエルトリコ", birthday:"1994/3/22" },
-  { id:2, number:7, name:"ブレイク・スネル", position:"投手", hand:"左投左打", height:"193cm", weight:"102kg", country:"アメリカ合衆国", birthday:"1992/12/4" },
-  { id:3, number:11, name:"佐々木朗希", position:"投手", hand:"右投右打", height:"188cm", weight:"85kg", country:"日本", birthday:"2001/11/3" },
-  { id:4, number:18, name:"山本由伸", position:"投手", hand:"右投右打", height:"178cm", weight:"80kg", country:"日本", birthday:"1998/8/17" },
-  { id:5, number:28, name:"ボビー・ミラー", position:"投手", hand:"―", height:"―", weight:"―", country:"―", birthday:"―" },
-  { id:6, number:29, name:"タリク・スクーバル", position:"投手", hand:"左投右打", height:"191cm", weight:"109kg", country:"アメリカ合衆国", birthday:"1996/11/20" },
-  { id:7, number:31, name:"タイラー・グラスノー", position:"投手", hand:"右投左打", height:"203cm", weight:"102kg", country:"アメリカ合衆国", birthday:"1993/8/23" },
-  { id:8, number:40, name:"クリス・ブービック", position:"投手", hand:"左投左打", height:"191cm", weight:"100kg", country:"アメリカ合衆国", birthday:"1997/8/19" },
-  { id:9, number:41, name:"ブロック・スチュワート", position:"投手", hand:"右投左打", height:"191cm", weight:"100kg", country:"アメリカ合衆国", birthday:"1991/10/3" },
-  { id:10, number:51, name:"アレックス・ベシア", position:"投手", hand:"左投左打", height:"185cm", weight:"95kg", country:"アメリカ合衆国", birthday:"1996/4/11" },
-  { id:11, number:59, name:"エバン・フィリップス", position:"投手", hand:"右投右打", height:"188cm", weight:"98kg", country:"アメリカ合衆国", birthday:"1994/9/11" },
-  { id:12, number:66, name:"タナー・スコット", position:"投手", hand:"左投右打", height:"183cm", weight:"107kg", country:"アメリカ合衆国", birthday:"1994/7/22" },
-  { id:13, number:70, name:"ジャスティン・ロブレスキー", position:"投手", hand:"―", height:"―", weight:"―", country:"―", birthday:"―" },
-  { id:14, number:86, name:"ジャック・ドライヤー", position:"投手", hand:"―", height:"―", weight:"―", country:"―", birthday:"―" },
-  { id:15, number:17, name:"大谷翔平", position:"二刀流", hand:"右投左打", height:"193cm", weight:"95kg", country:"日本", birthday:"1994/7/5" },
-  { id:16, number:16, name:"ウィル・スミス", position:"捕手", hand:"右投右打", height:"178cm", weight:"88kg", country:"アメリカ合衆国", birthday:"1995/3/28" },
-  { id:17, number:46, name:"ハンター・フェドゥーシア", position:"捕手", hand:"右投左打", height:"185cm", weight:"98kg", country:"アメリカ合衆国", birthday:"1997/6/5" },
-  { id:18, number:68, name:"ダルトン・ラッシング", position:"捕手", hand:"―", height:"―", weight:"―", country:"―", birthday:"―" },
-  { id:19, number:5, name:"フレディ・フリーマン", position:"内野手", hand:"右投左打", height:"193cm", weight:"100kg", country:"アメリカ合衆国", birthday:"1989/9/12" },
-  { id:20, number:8, name:"エンリケ・ヘルナンデス", position:"内野手", hand:"右投右打", height:"178cm", weight:"88kg", country:"プエルトリコ", birthday:"1991/8/24" },
-  { id:21, number:13, name:"マックス・マンシー", position:"内野手", hand:"右投左打", height:"178cm", weight:"98kg", country:"アメリカ合衆国", birthday:"1990/8/25" },
-  { id:22, number:25, name:"トミー・エドマン", position:"内野手", hand:"右投両打", height:"178cm", weight:"88kg", country:"アメリカ合衆国", birthday:"1995/5/9" },
-  { id:23, number:50, name:"ムーキー・ベッツ", position:"内野手", hand:"右投右打", height:"175cm", weight:"82kg", country:"アメリカ合衆国", birthday:"1992/10/7" },
-  { id:24, number:72, name:"ミゲル・ロハス", position:"内野手", hand:"右投右打", height:"178cm", weight:"85kg", country:"ベネズエラ", birthday:"1989/2/24" },
-  { id:25, number:12, name:"アレックス・コール", position:"外野手", hand:"―", height:"―", weight:"―", country:"―", birthday:"―" },
-  { id:26, number:23, name:"カイル・タッカー", position:"外野手", hand:"右投左打", height:"191cm", weight:"96kg", country:"アメリカ合衆国", birthday:"1997/1/17" },
-  { id:27, number:37, name:"テオスカー・ヘルナンデス", position:"外野手", hand:"右投右打", height:"183cm", weight:"98kg", country:"ドミニカ共和国", birthday:"1992/10/15" },
-  { id:28, number:44, name:"アンディ・パヘス", position:"外野手", hand:"右投右打", height:"185cm", weight:"96kg", country:"キューバ", birthday:"2000/12/8" },
-];
-
-// ===== ドジャース:CRUD =====
-// 一覧
-app.get("/dodgers", (req, res) => {
-  res.render('dodgers', { data: dodgers });
-});
-
-// 新規登録フォーム(/dodgers/:number より前に書くこと)
-app.get("/dodgers/create", (req, res) => {
-  res.render('dodgers_new');
+// 削除処理
+app.get("/major/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (Number.isInteger(number) && number >= 0 && number < major.length) {
+    major.splice(number, 1);
+  }
+  res.redirect('/major');
 });
 
 // 新規登録処理
-app.post("/dodgers", (req, res) => {
-  const id = Math.max(0, ...dodgers.map(p => p.id)) + 1;
-  dodgers.push({
+app.post("/major", (req, res) => {
+  const id = Math.max(0, ...major.map(p => p.id)) + 1;
+  major.push({
     id: id,
-    number: Number(req.body.number),
+    number: req.body.number,
     name: req.body.name,
+    team: req.body.team,
+    league: req.body.league,
     position: req.body.position,
-    hand: req.body.hand,
-    height: req.body.height,
-    weight: req.body.weight,
-    country: req.body.country,
-    birthday: req.body.birthday,
+    note: req.body.note,
   });
-  res.redirect('/dodgers');
+  res.redirect('/major');
 });
 
 // 編集フォーム
-app.get("/dodgers/edit/:number", (req, res) => {
+app.get("/major/edit/:number", (req, res) => {
   const number = req.params.number;
-  const detail = dodgers[number];
-  if (!detail) return res.redirect('/dodgers');
-  res.render('dodgers_edit', { id: number, data: detail });
+  const detail = major[number];
+  if (!detail) return res.redirect('/major');
+  res.render('major_edit', { id: number, data: detail });
 });
 
 // 更新処理
-app.post("/dodgers/update/:number", (req, res) => {
-  const p = dodgers[req.params.number];
+app.post("/major/update/:number", (req, res) => {
+  const p = major[req.params.number];
   if (p) {
-    p.number = Number(req.body.number);
+    p.number = req.body.number;
     p.name = req.body.name;
+    p.team = req.body.team;
+    p.league = req.body.league;
     p.position = req.body.position;
-    p.hand = req.body.hand;
-    p.height = req.body.height;
-    p.weight = req.body.weight;
-    p.country = req.body.country;
-    p.birthday = req.body.birthday;
+    p.note = req.body.note;
   }
-  res.redirect('/dodgers');
-});
-
-// 削除処理
-app.get("/dodgers/delete/:number", (req, res) => {
-  dodgers.splice(req.params.number, 1);
-  res.redirect('/dodgers');
-});
-
-// 詳細表示
-app.get("/dodgers/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = dodgers[number];
-  if (!detail) return res.redirect('/dodgers');
-  res.render('dodgers_detail', { id: number, data: detail });
+  res.redirect('/major');
 });
 
 // ===== 私の好きなアイドル:CRUD =====
@@ -355,7 +346,24 @@ app.get("/idol", (req, res) => {
 
 // 新規登録フォーム(/idol/:number より前に書くこと)
 app.get("/idol/create", (req, res) => {
-  res.render('idol_new');
+  res.redirect('/public/idol_new.html');
+});
+
+// 詳細表示
+app.get("/idol/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = idol[number];
+  if (!detail) return res.redirect('/idol');
+  res.render('idol_detail', { id: number, data: detail });
+});
+
+// 削除処理
+app.get("/idol/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (Number.isInteger(number) && number >= 0 && number < idol.length) {
+    idol.splice(number, 1);
+  }
+  res.redirect('/idol');
 });
 
 // 新規登録処理
@@ -391,20 +399,6 @@ app.post("/idol/update/:number", (req, res) => {
     m.birthplace = req.body.birthplace;
   }
   res.redirect('/idol');
-});
-
-// 削除処理
-app.get("/idol/delete/:number", (req, res) => {
-  idol.splice(req.params.number, 1);
-  res.redirect('/idol');
-});
-
-// 詳細表示
-app.get("/idol/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = idol[number];
-  if (!detail) return res.redirect('/idol');
-  res.render('idol_detail', { id: number, data: detail });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

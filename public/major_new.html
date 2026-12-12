@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>選手の新規登録</title>
+</head>
+<body>
+    <h2>選手の新規登録</h2>
+    <form action="/major" method="POST">
+        <p><label for="number">背番号：</label><input type="text" id="number" name="number" placeholder="例 17（未定は ―）"></p>
+        <p><label for="name">選手名：</label><input type="text" id="name" name="name" required></p>
+        <p><label for="team">所属：</label><input type="text" id="team" name="team" required></p>
+        <p><label for="league">リーグ：</label><input type="text" id="league" name="league" placeholder="例 ナ・リーグ"></p>
+        <p><label for="position">ポジション：</label><input type="text" id="position" name="position" required></p>
+        <p><label for="note">備考：</label><input type="text" id="note" name="note"></p>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/major">選手一覧に戻る</a>
+</body>
+</html>

@@ -16,15 +16,13 @@
     <tr><td>ID</td><td><%= data.id %></td></tr>
     <tr><td>背番号</td><td><%= data.number %></td></tr>
     <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>所属</td><td><%= data.team %></td></tr>
+    <tr><td>リーグ</td><td><%= data.league %></td></tr>
     <tr><td>ポジション</td><td><%= data.position %></td></tr>
-    <tr><td>投打</td><td><%= data.hand %></td></tr>
-    <tr><td>身長</td><td><%= data.height %></td></tr>
-    <tr><td>体重</td><td><%= data.weight %></td></tr>
-    <tr><td>国籍</td><td><%= data.country %></td></tr>
-    <tr><td>生年月日</td><td><%= data.birthday %></td></tr>
+    <tr><td>備考</td><td><%= data.note %></td></tr>
   </table>
-  <a href="/dodgers/edit/<%= id %>">編集</a> |
-  <a href="/dodgers/delete/<%= id %>" onclick="return confirm('削除しますか？')">削除</a> |
-  <a href="/dodgers">選手一覧に戻る</a>
+  <a href="/major/edit/<%= id %>">編集</a> |
+  <a href="/major/delete/<%= id %>" onclick="return confirm('削除しますか？')">削除</a> |
+  <a href="/major">選手一覧に戻る</a>
 </body>
 </html>

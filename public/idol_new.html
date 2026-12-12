@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>アイドルの新規登録</title>
+</head>
+<body>
+    <h2>アイドルの新規登録</h2>
+    <form action="/idol" method="POST">
+        <p><label for="name">名前：</label><input type="text" id="name" name="name" required></p>
+        <p><label for="yomi">読み：</label><input type="text" id="yomi" name="yomi"></p>
+        <p><label for="group">グループ：</label><input type="text" id="group" name="group" required></p>
+        <p><label for="birthday">生年月日：</label><input type="text" id="birthday" name="birthday" placeholder="例 2000/2/4"></p>
+        <p><label for="birthplace">出身地：</label><input type="text" id="birthplace" name="birthplace"></p>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/idol">一覧に戻る</a>
+</body>
+</html>

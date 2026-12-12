@@ -1,0 +1,28 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>日本人メジャーリーガー</title>
+  <style>
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #000; padding: 4px 10px; }
+    th { background: #eee; }
+  </style>
+</head>
+<body>
+  <h2>日本人メジャーリーガー（2026年シーズン）</h2>
+  <p><a href="/major/create">新規登録</a></p>
+  <table>
+    <tr><th>ID</th><th>背番号</th><th>選手名</th><th>所属</th><th>操作</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.number %></td>
+        <td><a href="/major/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.team %></td>
+        <td><a href="/major/delete/<%= number %>" onclick="return confirm('削除しますか？')">削除</a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+</body>
+</html>
