@@ -1,3 +1,4 @@
+"use strict";
 const express = require("express");
 const app = express();
 
@@ -249,8 +250,8 @@ let major = [
   { id:1, number:"17", name:"大谷翔平", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手/DH", note:"" },
   { id:2, number:"18", name:"山本由伸", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手", note:"" },
   { id:3, number:"11", name:"佐々木朗希", team:"ロサンゼルス・ドジャース", league:"ナ・リーグ", position:"投手", note:"" },
-  { id:4, number:"27", name:"鈴木誠也", team:"シカゴ・カブス", league:"ナ・リーグ", position:"外野手", note:"2026年オフにFA．パドレスと5年契約で合意（報道）" },
-  { id:5, number:"18", name:"今永昇太", team:"シカゴ・カブス", league:"ナ・リーグ", position:"投手", note:"2026年オフにFA．レンジャーズと3年契約で合意（報道）" },
+  { id:4, number:"27", name:"鈴木誠也", team:"シカゴ・カブス", league:"ナ・リーグ", position:"外野手", note:"2026年オフにFA．パドレスと5年契約で合意" },
+  { id:5, number:"18", name:"今永昇太", team:"シカゴ・カブス", league:"ナ・リーグ", position:"投手", note:"2026年オフにFA．レンジャーズと3年契約で合意" },
   { id:6, number:"1", name:"松井裕樹", team:"サンディエゴ・パドレス", league:"ナ・リーグ", position:"投手", note:"2026年オフも残留" },
   { id:7, number:"11", name:"ダルビッシュ有", team:"サンディエゴ・パドレス", league:"ナ・リーグ", position:"投手", note:"右肘手術のため2026年は全休．去就未定" },
   { id:8, number:"34", name:"千賀滉大", team:"ニューヨーク・メッツ", league:"ナ・リーグ", position:"投手", note:"" },
@@ -334,7 +335,7 @@ let idol = [
   { id:1, name:"ウォンヒ", yomi:"ウォンヒ", group:"ILLIT", birthday:"2007/6/26", birthplace:"韓国・釜山広域市" },
   { id:2, name:"イロハ", yomi:"イロハ", group:"ILLIT", birthday:"2008/2/4", birthplace:"東京都" },
   { id:3, name:"川本笑瑠", yomi:"かわもと えみる", group:"CUTIE STREET", birthday:"2002/4/22", birthplace:"神奈川県" },
-  { id:4, name:"月足天音", yomi:"つきあし あまね", group:"FRUITS ZIPPER", birthday:"1999/10/26", birthplace:"福岡県柳川市" },
+  { id:4, name:"月足天音", yomi:"つきあし あまね", group:"FRUITS ZIPPER", birthday:"1999/10/26", birthplace:"福岡県" },
   { id:5, name:"大場花菜", yomi:"おおば はな", group:"=LOVE", birthday:"2000/2/4", birthplace:"埼玉県" },
   { id:6, name:"桐原美月", yomi:"きりはら みづき", group:"CANDY TUNE", birthday:"2003/2/21", birthplace:"茨城県" },
 ];

@@ -11,18 +11,16 @@
 </head>
 <body>
   <h2><%= data.name %>の編集</h2>
-  <form action="/dodgers/update/<%= id %>" method="post">
+  <form action="/major/update/<%= id %>" method="post">
     <p>ID：<%= data.id %></p>
-    <p>背番号：<input type="number" name="number" value="<%= data.number %>" required></p>
+    <p>背番号：<input type="text" name="number" value="<%= data.number %>"></p>
     <p>選手名：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>所属：<input type="text" name="team" value="<%= data.team %>" required></p>
+    <p>リーグ：<input type="text" name="league" value="<%= data.league %>"></p>
     <p>ポジション：<input type="text" name="position" value="<%= data.position %>" required></p>
-    <p>投打：<input type="text" name="hand" value="<%= data.hand %>"></p>
-    <p>身長：<input type="text" name="height" value="<%= data.height %>"></p>
-    <p>体重：<input type="text" name="weight" value="<%= data.weight %>"></p>
-    <p>国籍：<input type="text" name="country" value="<%= data.country %>"></p>
-    <p>生年月日：<input type="text" name="birthday" value="<%= data.birthday %>"></p>
+    <p>備考：<input type="text" name="note" value="<%= data.note %>"></p>
     <input type="submit" value="更新">
   </form>
-  <a href="/dodgers">選手一覧に戻る</a>
+  <a href="/major">選手一覧に戻る</a>
 </body>
 </html>
