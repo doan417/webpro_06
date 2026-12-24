@@ -1,65 +1,161 @@
 # 開発者向け仕様書：男子バレーボール日本代表
 
-## 1. 概要
-男子バレーボール日本代表の一覧表示、詳細表示、追加、変更、削除を行う。サーバは `app5.js`である。
-データは変数 `volleyball` に記録するため、サーバを再起動すると初期状態に戻る。
+## 概要
 
-## 2. データ構造
-`volleyball` はオブジェクトの配列で、1要素が1件を表す。
+### 目的
+男子バレーボール日本代表の情報を一覧で表示し、詳細表示、追加、編集、削除ができるWebアプリケーションである。本書は、改良・保守する開発者向けに、データ構造、ページ遷移、各リソースの機能を説明する。
 
+### 使用技術
+
+| 項目 | 内容 |
+|---|---|
+| 実行環境 | Node.js |
+| Webフレームワーク | Express |
+| テンプレートエンジン | EJS |
+| データの保存先 | 変数 `volleyball`（配列）。データベースは使わない |
+| ポート番号 | 8080 |
+
+JavaScriptファイル（`app5.js`）の先頭には `"use strict";` を記述している。
+
+### 起動方法
+```bash
+node app5.js
+```
+起動後、http://localhost:8080/volleyboll を開くと一覧が表示される。
+
+### ファイル構成
+
+| ファイル | 内容 |
+|---|---|
+| `app5.js` | データとルーティング（先頭に `"use strict";`） |
+| `views/volleyboll.ejs` | 一覧画面 |
+| `views/volleyboll_detail.ejs` | 詳細画面 |
+| `views/volleyboll_edit.ejs` | 編集画面 |
+| `public/volleyboll_new.html` | 新規登録フォーム |
+
+## データ構造
+
+### 変数
+`volleyball` はオブジェクトの配列で、1要素が1件を表す。初期データは16件である。データは変数内にあるため、サーバを再起動すると初期状態に戻る。
+
+### 項目
 | プロパティ | 内容 | 型 | 入力 |
 |---|---|---|---|
-| id | 識別番号（追加時に最大値+1を付与） | 数値 | 不可 |
+| id | 識別番号（追加時に最大値+1を付与） | 数値 | 追加時に自動で付与。変更不可 |
 | number | 背番号 | 数値 | 必須 |
 | name | 選手名 | 文字列 | 必須 |
 | team | 所属 | 文字列 | 必須 |
 | height | 身長(cm) | 数値 | 必須 |
 | position | ポジション | 文字列 | 必須 |
 
-## 3. ページ遷移
-
-```mermaid
-flowchart LR
-  L["一覧 /volleyboll"] -->|選手名をクリック| D["詳細 /volleyboll/:number"]
-  L -->|新規登録| C["新規登録 /volleyboll/create"]
-  C -->|登録| P["POST /volleyboll"]
-  P --> L
-  D -->|編集| E["編集 /volleyboll/edit/:number"]
-  E -->|更新| U["POST /volleyboll/update/:number"]
-  U --> L
-  L -->|削除・確認でOK| X["/volleyboll/delete/:number"]
-  D -->|削除・確認でOK| X
-  X --> L
-  D -->|選手一覧に戻る| L
-  C -->|選手一覧に戻る| L
-  E -->|選手一覧に戻る| L
+### データの例
+```javascript
+{ id:1, number:1, name:"西田有志", team:"大阪ブルテオン", height:186, position:"OP" }
 ```
 
-## 4. HTTPメソッドとリソース名
+### idと添字
+`id` は画面に表示する番号で、追加時は最大値+1が付き、変更はできない。一方、リソース名の `:number` は配列の添字（0始まり）である。削除すると後ろのデータの添字が1つずつ前にずれるが、`id` は変わらない。
 
-| 機能 | メソッド | リソース名 | 処理後の表示 |
+## リソース名と機能
+
+### リソース名の一覧
+
+| 機能 | メソッド | リソース名 | 使用するファイル・処理後の表示 |
 |---|---|---|---|
-| 一覧表示 | GET | /volleyboll | `views/volleyboll.ejs` |
-| 詳細表示 | GET | /volleyboll/:number | `views/volleyboll_detail.ejs` |
-| 追加フォーム | GET | /volleyboll/create | `public/volleyboll_new.html` へリダイレクト |
-| 追加 | POST | /volleyboll | 一覧へリダイレクト |
-| 編集フォーム | GET | /volleyboll/edit/:number | `views/volleyboll_edit.ejs` |
-| 変更 | POST | /volleyboll/update/:number | 一覧へリダイレクト |
+| 一覧 | GET | /volleyboll | `volleyboll.ejs` |
+| 新規登録 | GET | /volleyboll/create | `volleyboll_new.html` へリダイレクト |
+| 詳細表示 | GET | /volleyboll/:number | `volleyboll_detail.ejs` |
 | 削除 | GET | /volleyboll/delete/:number | 一覧へリダイレクト |
+| 新規登録処理 | POST | /volleyboll | 一覧へリダイレクト |
+| 編集 | GET | /volleyboll/edit/:number | `volleyboll_edit.ejs` |
+| 更新処理 | POST | /volleyboll/update/:number | 一覧へリダイレクト |
 
-- `:number` はidではなく配列の添字（0始まり）である。削除すると後ろのデータの添字が1つずつ前にずれる。
-- `/volleyboll/create` は `/volleyboll/:number` より前に定義する。
-- リソース名とページ遷移は、バレーボール、メジャーリーガー、アイドルの3システムで統一している。
+`/volleyboll/create` は `/volleyboll/:number` より先に定義する。
 
-## 5. 機能の詳細
-- **一覧表示**：全件を表形式で表示する（ID、背番号、選手名、削除の操作）。
-- **詳細表示**：全項目を表示し、編集と削除のリンクを置く。
-- **追加**：フォームの値を新しいidとともに配列の末尾に追加する。
-- **変更**：指定した添字のデータをフォームの値で上書きする。idは変わらない。
-- **削除**：ブラウザの確認画面（`confirm`）でOKを押すと、`splice` で配列から取り除く。
-- **存在しない番号**：詳細表示と編集は一覧へリダイレクトする。変更と削除は何もせず一覧へリダイレクトする。
+### keiyo2との対応
+リソース名の形とページ遷移は京葉線システム（keiyo2）に合わせ、3システムで統一している。
 
-## 6. 制限事項
-- 入力の検査はブラウザ側（`required` と `type`）だけで、サーバ側では行っていない。
-- 削除をGETで行っているため、URLを直接開くと確認なしで削除される。
+### keiyo2と異なる点
+
+| 異なる点 | 理由 |
+|---|---|
+| 詳細表示と編集で、存在しない番号の場合は一覧へ戻す | エラー画面になるのを防ぐため |
+| 更新で、データがある場合だけ書き換える | 範囲外の番号でエラーになるのを防ぐため |
+
+## ページ遷移
+
+### 遷移図
+```mermaid
+stateDiagram-v2
+    [*] --> 一覧表示
+    一覧表示 --> 新規登録画面: 新規登録リンク
+    新規登録画面 --> 新規登録処理: 登録ボタン
+    新規登録処理 --> 一覧表示: リダイレクト
+    新規登録画面 --> 一覧表示: 一覧に戻るリンク
+    一覧表示 --> 詳細表示: 選手名からリンク
+    詳細表示 --> 一覧表示: 一覧に戻るリンク
+    詳細表示 --> 編集画面: 編集リンク
+    編集画面 --> 更新処理: 更新ボタン
+    更新処理 --> 一覧表示: リダイレクト
+    編集画面 --> 一覧表示: 一覧に戻るリンク
+    一覧表示 --> 削除処理: 削除リンク（確認でOK）
+    詳細表示 --> 削除処理: 削除リンク（確認でOK）
+    削除処理 --> 一覧表示: リダイレクト
+```
+
+### 遷移の一覧
+
+| 遷移元 | 遷移先 | 操作 | メソッドとリソース名 |
+|---|---|---|---|
+| 一覧表示 | 詳細表示 | 選手名のリンク | GET /volleyboll/:number |
+| 一覧表示 | 新規登録画面 | 新規登録リンク | GET /volleyboll/create |
+| 新規登録画面 | 新規登録処理 | 登録ボタン | POST /volleyboll |
+| 詳細表示 | 編集画面 | 編集リンク | GET /volleyboll/edit/:number |
+| 編集画面 | 更新処理 | 更新ボタン | POST /volleyboll/update/:number |
+| 一覧表示、詳細表示 | 削除処理 | 削除リンク（確認でOK） | GET /volleyboll/delete/:number |
+| 各処理 | 一覧表示 | （自動） | リダイレクト /volleyboll |
+| 詳細表示、編集画面、新規登録画面 | 一覧表示 | 選手一覧に戻るリンク | GET /volleyboll |
+
+## リソースごとの機能の詳細
+
+### 一覧（GET /volleyboll）
+全件を表で表示する（ID、背番号、選手名、削除の操作）。選手名は詳細表示へのリンクで、上部に新規登録リンクがある。
+
+### 新規登録（GET /volleyboll/create）
+`/public/volleyboll_new.html` へリダイレクトする。入力項目は `プロパティ`, `number`, `name`, `team`, `height`, `position` で、送信先は `POST /volleyboll` である。
+
+### 詳細表示（GET /volleyboll/:number）
+添字で指定したデータの全項目と、編集、削除、選手一覧に戻るのリンクを表示する。存在しない番号は一覧へリダイレクトする。
+
+### 削除（GET /volleyboll/delete/:number）
+ブラウザの確認画面（`confirm`）でOKを押すと実行される。`splice` で1件削除し、一覧へリダイレクトする。範囲外の番号では何も削除しない。
+
+### 新規登録処理（POST /volleyboll）
+最大のid+1を付けて配列の末尾に追加し、一覧へリダイレクトする。
+
+### 編集（GET /volleyboll/edit/:number）
+現在の値が入ったフォームを表示する。存在しない番号は一覧へリダイレクトする。
+
+### 更新処理（POST /volleyboll/update/:number）
+id以外の各項目を上書きして一覧へリダイレクトする。指定した番号のデータがない場合は、何も変更せず一覧へリダイレクトする。
+
+## 動作確認
+`curl` で確認できる。
+```bash
+curl http://localhost:8080/volleyboll
+curl http://localhost:8080/volleyboll/0
+curl -i -d "number=99&name=test&team=test&height=190&position=OH" http://localhost:8080/volleyboll
+curl -i http://localhost:8080/volleyboll/delete/0
+curl -i -d "number=99&name=test&team=test&height=190&position=OH" http://localhost:8080/volleyboll/update/0
+```
+
+## 既知の制約
+- 入力の検査はブラウザ側の `required` と `type` だけで、サーバ側では行っていない。
+- 削除をGETで行うため、URLを直接開くと確認なしで削除される。
 - 添字で指定するため、複数人が同時に操作すると意図しないデータを変更・削除する可能性がある。
+
+## 関連情報
+- 開発者向け仕様書：[メジャーリーガー](kaihatu2.md)、[アイドル](kaihatu3.md)
+- 管理者向け仕様書：[kanrisya.md](kanrisya.md)
+- 利用者向け仕様書：[riyousya.md](riyousya.md)
+- ソースコード：<https://github.com/doan417/webpro_06>
