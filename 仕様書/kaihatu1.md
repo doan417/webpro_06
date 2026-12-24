@@ -122,7 +122,7 @@ stateDiagram-v2
 全件を表で表示する（ID、背番号、選手名、削除の操作）。選手名は詳細表示へのリンクで、上部に新規登録リンクがある。
 
 ### 新規登録（GET /volleyboll/create）
-`/public/volleyboll_new.html` へリダイレクトする。入力項目は `プロパティ`, `number`, `name`, `team`, `height`, `position` で、送信先は `POST /volleyboll` である。
+`/public/volleyboll_new.html` へリダイレクトする。入力項目は `number`, `name`, `team`, `height`, `position` で、送信先は `POST /volleyboll` である。
 
 ### 詳細表示（GET /volleyboll/:number）
 添字で指定したデータの全項目と、編集、削除、選手一覧に戻るのリンクを表示する。存在しない番号は一覧へリダイレクトする。

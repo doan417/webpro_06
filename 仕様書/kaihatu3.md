@@ -122,7 +122,7 @@ stateDiagram-v2
 全件を表で表示する（ID、名前、グループ、削除の操作）。名前は詳細表示へのリンクで、上部に新規登録リンクがある。
 
 ### 新規登録（GET /idol/create）
-`/public/idol_new.html` へリダイレクトする。入力項目は `プロパティ`, `name`, `yomi`, `group`, `birthday`, `birthplace` で、送信先は `POST /idol` である。
+`/public/idol_new.html` へリダイレクトする。入力項目は `name`, `yomi`, `group`, `birthday`, `birthplace` で、送信先は `POST /idol` である。
 
 ### 詳細表示（GET /idol/:number）
 添字で指定したデータの全項目と、編集、削除、一覧に戻るのリンクを表示する。存在しない番号は一覧へリダイレクトする。
