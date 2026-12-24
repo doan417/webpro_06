@@ -28,9 +28,9 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] 起動できない場合 :writing_hand:
   - [x] 終了方法 :writing_hand:
   - [x] 分かっている不具合 :writing_hand:
-- [ ] 利用者向けドキュメントの作業
+- [x] 利用者向けドキュメントの作業
   - [x] 構成の検討 :thinking:
-  - [ ] スクリーンショットの保存と整理 :computer:
+  - [x] スクリーンショットの保存と整理 :computer:
   - [x] 概要 :writing_hand:
   - [x] 使用できる機能 :writing_hand:
   - [x] 起動画面 :writing_hand:
