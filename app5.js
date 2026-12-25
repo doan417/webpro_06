@@ -184,6 +184,9 @@ let volleyball = [
 
 // ===== バレーボール日本代表:CRUD =====
 // 一覧
+// 次に追加するデータのid
+let volleyballNextId = volleyball.length + 1;
+
 app.get("/volleyboll", (req, res) => {
   res.render('volleyboll', { data: volleyball });
 });
@@ -197,22 +200,19 @@ app.get("/volleyboll/create", (req, res) => {
 app.get("/volleyboll/:number", (req, res) => {
   const number = req.params.number;
   const detail = volleyball[number];
-  if (!detail) return res.redirect('/volleyboll');
   res.render('volleyboll_detail', { id: number, data: detail });
 });
 
 // 削除処理
 app.get("/volleyboll/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-  if (Number.isInteger(number) && number >= 0 && number < volleyball.length) {
-    volleyball.splice(number, 1);
-  }
+  volleyball.splice(req.params.number, 1);
   res.redirect('/volleyboll');
 });
 
 // 新規登録処理
 app.post("/volleyboll", (req, res) => {
-  const id = Math.max(0, ...volleyball.map(p => p.id)) + 1;
+  const id = volleyballNextId;
+  volleyballNextId += 1;
   volleyball.push({
     id: id,
     number: Number(req.body.number),
@@ -228,20 +228,17 @@ app.post("/volleyboll", (req, res) => {
 app.get("/volleyboll/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = volleyball[number];
-  if (!detail) return res.redirect('/volleyboll');
   res.render('volleyboll_edit', { id: number, data: detail });
 });
 
 // 更新処理
 app.post("/volleyboll/update/:number", (req, res) => {
   const p = volleyball[req.params.number];
-  if (p) {
-    p.number = Number(req.body.number);
-    p.name = req.body.name;
-    p.team = req.body.team;
-    p.height = Number(req.body.height);
-    p.position = req.body.position;
-  }
+  p.number = Number(req.body.number);
+  p.name = req.body.name;
+  p.team = req.body.team;
+  p.height = Number(req.body.height);
+  p.position = req.body.position;
   res.redirect('/volleyboll');
 });
 
@@ -267,6 +264,9 @@ let major = [
 
 // ===== 日本人メジャーリーガー:CRUD =====
 // 一覧
+// 次に追加するデータのid
+let majorNextId = major.length + 1;
+
 app.get("/major", (req, res) => {
   res.render('major', { data: major });
 });
@@ -280,22 +280,19 @@ app.get("/major/create", (req, res) => {
 app.get("/major/:number", (req, res) => {
   const number = req.params.number;
   const detail = major[number];
-  if (!detail) return res.redirect('/major');
   res.render('major_detail', { id: number, data: detail });
 });
 
 // 削除処理
 app.get("/major/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-  if (Number.isInteger(number) && number >= 0 && number < major.length) {
-    major.splice(number, 1);
-  }
+  major.splice(req.params.number, 1);
   res.redirect('/major');
 });
 
 // 新規登録処理
 app.post("/major", (req, res) => {
-  const id = Math.max(0, ...major.map(p => p.id)) + 1;
+  const id = majorNextId;
+  majorNextId += 1;
   major.push({
     id: id,
     number: req.body.number,
@@ -312,21 +309,18 @@ app.post("/major", (req, res) => {
 app.get("/major/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = major[number];
-  if (!detail) return res.redirect('/major');
   res.render('major_edit', { id: number, data: detail });
 });
 
 // 更新処理
 app.post("/major/update/:number", (req, res) => {
   const p = major[req.params.number];
-  if (p) {
-    p.number = req.body.number;
-    p.name = req.body.name;
-    p.team = req.body.team;
-    p.league = req.body.league;
-    p.position = req.body.position;
-    p.note = req.body.note;
-  }
+  p.number = req.body.number;
+  p.name = req.body.name;
+  p.team = req.body.team;
+  p.league = req.body.league;
+  p.position = req.body.position;
+  p.note = req.body.note;
   res.redirect('/major');
 });
 
@@ -341,6 +335,9 @@ let idol = [
 ];
 
 // 一覧
+// 次に追加するデータのid
+let idolNextId = idol.length + 1;
+
 app.get("/idol", (req, res) => {
   res.render('idol', { data: idol });
 });
@@ -354,22 +351,19 @@ app.get("/idol/create", (req, res) => {
 app.get("/idol/:number", (req, res) => {
   const number = req.params.number;
   const detail = idol[number];
-  if (!detail) return res.redirect('/idol');
   res.render('idol_detail', { id: number, data: detail });
 });
 
 // 削除処理
 app.get("/idol/delete/:number", (req, res) => {
-  const number = Number(req.params.number);
-  if (Number.isInteger(number) && number >= 0 && number < idol.length) {
-    idol.splice(number, 1);
-  }
+  idol.splice(req.params.number, 1);
   res.redirect('/idol');
 });
 
 // 新規登録処理
 app.post("/idol", (req, res) => {
-  const id = Math.max(0, ...idol.map(m => m.id)) + 1;
+  const id = idolNextId;
+  idolNextId += 1;
   idol.push({
     id: id,
     name: req.body.name,
@@ -385,20 +379,17 @@ app.post("/idol", (req, res) => {
 app.get("/idol/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = idol[number];
-  if (!detail) return res.redirect('/idol');
   res.render('idol_edit', { id: number, data: detail });
 });
 
 // 更新処理
 app.post("/idol/update/:number", (req, res) => {
   const m = idol[req.params.number];
-  if (m) {
-    m.name = req.body.name;
-    m.yomi = req.body.yomi;
-    m.group = req.body.group;
-    m.birthday = req.body.birthday;
-    m.birthplace = req.body.birthplace;
-  }
+  m.name = req.body.name;
+  m.yomi = req.body.yomi;
+  m.group = req.body.group;
+  m.birthday = req.body.birthday;
+  m.birthplace = req.body.birthplace;
   res.redirect('/idol');
 });
 
