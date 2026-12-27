@@ -39,4 +39,4 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] データ追加 :writing_hand:
   - [x] データ削除 :writing_hand:
   - [x] データ編集 :writing_hand:
-- [ ] 提出 :tada:
+- [x] 提出 :tada:
